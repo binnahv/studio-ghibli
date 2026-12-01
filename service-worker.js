@@ -2,7 +2,7 @@
 //  - arquivos do site e API: rede primeiro (sempre a versão nova), cache se offline
 //  - pôsteres (TMDB) e fontes: cache primeiro, pois nunca mudam
 // Ao alterar a lista ASSETS, incremente a versão para renovar o cache.
-const CACHE_NAME = 'ghibli-explorer-v4';
+const CACHE_NAME = 'ghibli-explorer-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -21,10 +21,17 @@ const ASSETS = [
   './img/icon-512.png',
 ];
 
+const API_URL = 'https://ghibliapi.vercel.app/films';
 const CACHE_FIRST_HOSTS = ['image.tmdb.org', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(ASSETS);
+      // Guarda os filmes já na primeira visita; se a API falhar, a instalação segue
+      await cache.add(API_URL).catch(() => {});
+    }),
+  );
   self.skipWaiting();
 });
 
