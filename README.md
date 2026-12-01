@@ -6,7 +6,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-Catálogo responsivo dos longas-metragens do Studio Ghibli: busca por título, diretor ou década, ordenação, lista de favoritos e página de detalhes de cada filme. Feito com **HTML, CSS e JavaScript puro**, sem framework nem bundler, consumindo a [Studio Ghibli API](https://ghibliapi.vercel.app).
+Catálogo responsivo com os 22 filmes do Studio Ghibli disponíveis na API: busca por título, diretor ou década, ordenação, lista de favoritos e modal com os detalhes de cada filme. Feito com **HTML, CSS e JavaScript puro**, sem framework nem bundler, consumindo a [Studio Ghibli API](https://ghibliapi.vercel.app).
 
 **[Ver o site no ar](https://binnahv.github.io/Studio-Ghibli/)**
 
@@ -23,7 +23,7 @@ Catálogo responsivo dos longas-metragens do Studio Ghibli: busca por título, d
 - **Estado na URL**: toda busca vira um link compartilhável (`?q=miya&in=director&sort=score-desc`).
 - **Modal de detalhes** com banner, pôster, título original, produtor, duração e sinopse. No celular ele abre como *bottom sheet*.
 - **Estados de interface**: skeleton enquanto carrega, mensagem de lista vazia e erro com botão "Try again".
-- **PWA**: instalável e funciona offline depois da primeira visita (service worker com cache *network-first* para o app e *cache-first* para imagens).
+- **PWA**: service worker que guarda o app e os dados dos filmes já na primeira visita (*network-first*). Pôsteres e fontes entram no cache conforme são carregados (*cache-first*); sem rede, um pôster ainda não guardado vira a imagem de reserva.
 - **Tema claro e escuro** automático (`prefers-color-scheme`).
 
 <p align="center">
@@ -35,9 +35,9 @@ Catálogo responsivo dos longas-metragens do Studio Ghibli: busca por título, d
 | Decisão | Por quê |
 | --- | --- |
 | JavaScript puro com ES Modules | Mostra os fundamentos (DOM, eventos, `fetch`, módulos) sem esconder nada atrás de um framework. |
-| Lógica separada da interface | `filters.js`, `favorites.js` e `format.js` são funções puras, sem DOM. Por isso têm testes automatizados. |
+| Lógica separada da interface | `filters.js` e `format.js` são puros; `favorites.js` recebe o armazenamento por parâmetro. Nenhum usa o DOM, por isso todos têm testes automatizados. |
 | Nada de `innerHTML` com dados da API | Todo texto entra via `textContent`, o que elimina risco de XSS. |
-| `<dialog>` nativo no lugar do modal do Bootstrap | Foco preso, tecla Esc e retorno de foco já vêm do navegador. Tirar o Bootstrap reduziu o peso da página. |
+| `<dialog>` nativo no lugar do modal do Bootstrap | Foco preso, tecla Esc e retorno de foco já vêm do navegador. |
 | *Event delegation* nos cards | Um único listener na grade em vez de dois por card. |
 | CSS com *design tokens* | Cores, raios e sombras em variáveis; o tema escuro só troca os valores. |
 
@@ -54,7 +54,7 @@ HTML semântico (`header`, `main`, `nav`, `fieldset`, `dl`), link "pular para o 
 │   ├── app.js            # Ponto de entrada: estado, eventos e sincronização com a URL
 │   ├── api.js            # Acesso à API (timeout, validação da resposta)
 │   ├── filters.js        # Busca, ordenação e paginação (puro)
-│   ├── favorites.js      # Persistência dos favoritos (puro)
+│   ├── favorites.js      # Persistência dos favoritos (localStorage)
 │   ├── format.js         # Textos exibidos na tela (puro)
 │   ├── render.js         # Criação dos elementos no DOM
 │   ├── modal.js          # Modal de detalhes
