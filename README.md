@@ -1,6 +1,6 @@
 # Ghibli Explorer
 
-[![CI](https://github.com/binnahv/Studio-Ghibli/actions/workflows/ci.yml/badge.svg)](https://github.com/binnahv/Studio-Ghibli/actions/workflows/ci.yml)
+[![CI](https://github.com/binnahv/studio-ghibli/actions/workflows/ci.yml/badge.svg)](https://github.com/binnahv/studio-ghibli/actions/workflows/ci.yml)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black)
@@ -8,7 +8,7 @@
 
 Catálogo responsivo com os 22 filmes do Studio Ghibli disponíveis na API: busca por título, diretor ou década, ordenação, lista de favoritos e modal com os detalhes de cada filme. Feito com **HTML, CSS e JavaScript puro**, sem framework nem bundler, consumindo a [Studio Ghibli API](https://ghibliapi.vercel.app).
 
-**[Ver o site no ar](https://binnahv.github.io/Studio-Ghibli/)**
+**[Ver o site no ar](https://binnahv.github.io/studio-ghibli/)**
 
 <p align="center">
   <img src="docs/preview-desktop.jpg" alt="Página inicial com o título em Amatic SC, a barra de busca e os filmes" width="68%">
@@ -69,8 +69,8 @@ HTML semântico (`header`, `main`, `nav`, `fieldset`, `dl`), link "pular para o 
 O projeto é estático, mas usa ES Modules, então precisa de um servidor local (abrir o `index.html` direto pelo explorador de arquivos não funciona).
 
 ```bash
-git clone https://github.com/binnahv/Studio-Ghibli.git
-cd Studio-Ghibli
+git clone https://github.com/binnahv/studio-ghibli.git
+cd studio-ghibli
 
 npm start                      # com Node 20+
 # ou
